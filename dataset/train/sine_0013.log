@@ -1,0 +1,63 @@
+[INFO] [launch]: All log files can be found below /home/joas329/.ros/log/2026-11-16-14-31-09-389773-Zephyrus-71791
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [71793]
+[INFO] [robot_state_publisher-2]: process started with pid [71795]
+[INFO] [create-3]: process started with pid [71798]
+[INFO] [parameter_bridge-4]: process started with pid [71800]
+[INFO] [true_servo-5]: process started with pid [71802]
+[INFO] [servo_command-6]: process started with pid [71804]
+[INFO] [recorder-7]: process started with pid [71806]
+[INFO] [angle_sensor-8]: process started with pid [71808]
+[create-3] [INFO] [1794857469.716617593] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[robot_state_publisher-2] [INFO] [1794857469.735180820] [robot_state_publisher]: got segment arm_link
+[robot_state_publisher-2] [INFO] [1794857469.735279788] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794857469.735294557] [robot_state_publisher]: got segment world
+[parameter_bridge-4] [INFO] [1794857469.741986882] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794857469.742889238] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/rig/model/servo_arm/joint_state (ignition.msgs.Model) -> /world/rig/model/servo_arm/joint_state (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794857469.744221489] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/model/servo_arm/joint/servo_joint/cmd_force (std_msgs/msg/Float64) -> /model/servo_arm/joint/servo_joint/cmd_force (ignition.msgs.Double)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794857469.745039677] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rig/camera/image (ignition.msgs.Image) -> /rig/camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[angle_sensor-8] [INFO] [1794857469.973843152] [angle_sensor]: angle sensor: 20.0 Hz, sigma 0.01 rad, drop 0.05
+[true_servo-5] [INFO] [1794857469.974903762] [true_servo]: true servo: kp 1.2 kd 0.05 deadband 0.57 deg, stall 1.0 N m, no-load 6.0 rad/s, lag 8.0 ms, delay 10 ms
+[recorder-7] [INFO] [1794857469.993382577] [recorder]: recording to /home/joas329/ml_ekf_runs/dataset/train/sine_0013.npz for 30.0 s
+[create-3] [INFO] [1794857470.138578368] [ros_gz_sim]: Requested creation of entity.
+[create-3] [INFO] [1794857470.138710404] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-3]: process has finished cleanly [pid 71798]
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[parameter_bridge-4] [INFO] [1794857472.246817093] [ros_gz_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[recorder-7] [recorder] saved /home/joas329/ml_ekf_runs/dataset/train/sine_0013.npz: 3001 steps (30.0 s sim), 575 measurements
+[INFO] [recorder-7]: process has finished cleanly [pid 71806]
+[INFO] [angle_sensor-8]: sending signal 'SIGINT' to process[angle_sensor-8]
+[INFO] [servo_command-6]: sending signal 'SIGINT' to process[servo_command-6]
+[INFO] [true_servo-5]: sending signal 'SIGINT' to process[true_servo-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [ign gazebo-1]: sending signal 'SIGINT' to process[ign gazebo-1]
+[parameter_bridge-4] [INFO] [1794857502.769489893] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1794857502.770067954] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 71800]
+[true_servo-5] Traceback (most recent call last):
+[true_servo-5]   File "/home/joas329/Desktop/Waterloo/ME744/ME744-Final-Project/ros2/install/ml_ekf/lib/ml_ekf/true_servo", line 33, in <module>
+[true_servo-5]     sys.exit(load_entry_point('ml-ekf==0.0.0', 'console_scripts', 'true_servo')())
+[true_servo-5]   File "/home/joas329/Desktop/Waterloo/ME744/ME744-Final-Project/ros2/install/ml_ekf/lib/python3.10/site-packages/ml_ekf/true_servo.py", line 79, in main
+[true_servo-5]     rclpy.spin(TrueServoNode())
+[true_servo-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[true_servo-5]     executor.spin_once()
+[true_servo-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[true_servo-5]     self._spin_once_impl(timeout_sec)
+[true_servo-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 809, in _spin_once_impl
+[true_servo-5]     raise handler.exception()
+[true_servo-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/task.py", line 309, in _execute_coroutine_step
+[true_servo-5]     result = coro.send(None)
+[true_servo-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 478, in handler
+[true_servo-5]     arg = take_from_wait_list(entity)
+[true_servo-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 400, in _take_subscription
+[true_servo-5]     msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+[true_servo-5] RuntimeError: Unable to convert call argument to Python object (compile in debug mode for details)
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 71795]
+[INFO] [angle_sensor-8]: process has finished cleanly [pid 71808]
+[INFO] [servo_command-6]: process has finished cleanly [pid 71804]
+[ERROR] [true_servo-5]: process has died [pid 71802, exit code 1, cmd '/home/joas329/Desktop/Waterloo/ME744/ME744-Final-Project/ros2/install/ml_ekf/lib/ml_ekf/true_servo --ros-args --params-file /tmp/launch_params_xivodeht'].
+[ERROR] [ign gazebo-1]: process[ign gazebo-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [ign gazebo-1]: sending signal 'SIGTERM' to process[ign gazebo-1]
+[ERROR] [ign gazebo-1]: process has died [pid 71793, exit code -15, cmd 'ruby /usr/bin/ign gazebo -r -s /home/joas329/.ros/ml_ekf_world.sdf --force-version 6'].

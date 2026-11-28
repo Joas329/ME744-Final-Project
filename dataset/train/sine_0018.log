@@ -1,0 +1,45 @@
+[INFO] [launch]: All log files can be found below /home/joas329/.ros/log/2026-11-16-14-34-28-074856-Zephyrus-73425
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ign gazebo-1]: process started with pid [73427]
+[INFO] [robot_state_publisher-2]: process started with pid [73429]
+[INFO] [create-3]: process started with pid [73432]
+[INFO] [parameter_bridge-4]: process started with pid [73434]
+[INFO] [true_servo-5]: process started with pid [73436]
+[INFO] [servo_command-6]: process started with pid [73438]
+[INFO] [recorder-7]: process started with pid [73440]
+[INFO] [angle_sensor-8]: process started with pid [73442]
+[create-3] [INFO] [1794857668.426193537] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[robot_state_publisher-2] [INFO] [1794857668.448758545] [robot_state_publisher]: got segment arm_link
+[robot_state_publisher-2] [INFO] [1794857668.448896727] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1794857668.448919433] [robot_state_publisher]: got segment world
+[parameter_bridge-4] [INFO] [1794857668.455064954] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (ignition.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794857668.456096949] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/rig/model/servo_arm/joint_state (ignition.msgs.Model) -> /world/rig/model/servo_arm/joint_state (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794857668.457852739] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/model/servo_arm/joint/servo_joint/cmd_force (std_msgs/msg/Float64) -> /model/servo_arm/joint/servo_joint/cmd_force (ignition.msgs.Double)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1794857668.459306546] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rig/camera/image (ignition.msgs.Image) -> /rig/camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[angle_sensor-8] [INFO] [1794857668.705078997] [angle_sensor]: angle sensor: 20.0 Hz, sigma 0.01 rad, drop 0.05
+[recorder-7] [INFO] [1794857668.738472496] [recorder]: recording to /home/joas329/ml_ekf_runs/dataset/train/sine_0018.npz for 30.0 s
+[true_servo-5] [INFO] [1794857668.752579433] [true_servo]: true servo: kp 1.2 kd 0.05 deadband 0.57 deg, stall 1.0 N m, no-load 6.0 rad/s, lag 8.0 ms, delay 10 ms
+[create-3] [INFO] [1794857668.815812321] [ros_gz_sim]: Requested creation of entity.
+[create-3] [INFO] [1794857668.815858833] [ros_gz_sim]: OK creation of entity.
+[INFO] [create-3]: process has finished cleanly [pid 73432]
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[ign gazebo-1] libEGL warning: egl: failed to create dri2 screen
+[parameter_bridge-4] [INFO] [1794857671.124888750] [ros_gz_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[recorder-7] [recorder] saved /home/joas329/ml_ekf_runs/dataset/train/sine_0018.npz: 3000 steps (30.0 s sim), 568 measurements
+[INFO] [recorder-7]: process has finished cleanly [pid 73440]
+[INFO] [angle_sensor-8]: sending signal 'SIGINT' to process[angle_sensor-8]
+[INFO] [servo_command-6]: sending signal 'SIGINT' to process[servo_command-6]
+[INFO] [true_servo-5]: sending signal 'SIGINT' to process[true_servo-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [ign gazebo-1]: sending signal 'SIGINT' to process[ign gazebo-1]
+[parameter_bridge-4] [INFO] [1794857702.484137891] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot_state_publisher-2] [INFO] [1794857702.486702891] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 73434]
+[INFO] [robot_state_publisher-2]: process has finished cleanly [pid 73429]
+[INFO] [angle_sensor-8]: process has finished cleanly [pid 73442]
+[INFO] [servo_command-6]: process has finished cleanly [pid 73438]
+[INFO] [true_servo-5]: process has finished cleanly [pid 73436]
+[ERROR] [ign gazebo-1]: process[ign gazebo-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [ign gazebo-1]: sending signal 'SIGTERM' to process[ign gazebo-1]
+[ERROR] [ign gazebo-1]: process has died [pid 73427, exit code -15, cmd 'ruby /usr/bin/ign gazebo -r -s /home/joas329/.ros/ml_ekf_world.sdf --force-version 6'].
