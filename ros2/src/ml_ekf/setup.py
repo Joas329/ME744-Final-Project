@@ -34,6 +34,7 @@ setup(
             'make_dataset = ml_ekf.make_dataset:main',
             'gru = ml_ekf.gru:main',
             's4d = ml_ekf.s4d:main',
+            's4d_prune = ml_ekf.s4d_prune:main',
         ],
     },
 )
