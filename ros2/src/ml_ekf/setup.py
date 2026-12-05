@@ -33,6 +33,7 @@ setup(
             'estimator = ml_ekf.estimator:main',
             'make_dataset = ml_ekf.make_dataset:main',
             'gru = ml_ekf.gru:main',
+            's4d = ml_ekf.s4d:main',
         ],
     },
 )
