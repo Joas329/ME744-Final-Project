@@ -1,0 +1,10 @@
+[INFO] [launch]: All log files can be found below /home/joas329/.ros/log/2026-12-05-03-19-49-898412-Zephyrus-241383
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ur5e_sim-1]: process started with pid [241384]
+[INFO] [recorder-2]: process started with pid [241386]
+[recorder-2] [INFO] [1796458790.593474860] [recorder]: recording to /home/joas329/ml_ekf_runs/ur5e_dataset/train/steps_0018.npz for 30.0 s
+[ur5e_sim-1] [INFO] [1796458790.986199266] [ur5e_sim]: UR5e sim: steps commands, seed 18, true servo, rtf 4.0, command hold=0.839
+[recorder-2] [recorder] saved /home/joas329/ml_ekf_runs/ur5e_dataset/train/steps_0018.npz: 3001 steps (30.0 s sim), 3414 joint samples, 0 steps without truth
+[INFO] [recorder-2]: process has finished cleanly [pid 241386]
+[INFO] [ur5e_sim-1]: sending signal 'SIGINT' to process[ur5e_sim-1]
+[INFO] [ur5e_sim-1]: process has finished cleanly [pid 241384]
