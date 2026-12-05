@@ -1,0 +1,10 @@
+[INFO] [launch]: All log files can be found below /home/joas329/.ros/log/2026-12-05-03-26-03-006265-Zephyrus-244737
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ur5e_sim-1]: process started with pid [244738]
+[INFO] [recorder-2]: process started with pid [244740]
+[recorder-2] [INFO] [1796459163.659949067] [recorder]: recording to /home/joas329/ml_ekf_runs/ur5e_dataset/train/chirp_0017.npz for 30.0 s
+[ur5e_sim-1] [INFO] [1796459164.057619761] [ur5e_sim]: UR5e sim: chirp commands, seed 17, true servo, rtf 4.0, command amp=0.729,f0=0.214,f1=0.801,sweep=13.69
+[recorder-2] [recorder] saved /home/joas329/ml_ekf_runs/ur5e_dataset/train/chirp_0017.npz: 3001 steps (30.0 s sim), 3420 joint samples, 0 steps without truth
+[INFO] [recorder-2]: process has finished cleanly [pid 244740]
+[INFO] [ur5e_sim-1]: sending signal 'SIGINT' to process[ur5e_sim-1]
+[INFO] [ur5e_sim-1]: process has finished cleanly [pid 244738]
