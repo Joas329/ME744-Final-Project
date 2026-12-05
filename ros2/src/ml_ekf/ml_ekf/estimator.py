@@ -18,16 +18,33 @@ def make_b1aug(p, x0):
     model = AugServoArmModel(p["J"], p["b"], p["mgl"], p["kp"], p["kd"])
     return EKF(model, p["dt"], [0.0, p["q_omega_aug"], p["q_d"]], p["sigma"] ** 2, x0=(*x0, 0.0))
 
-KINDS = {"b1": make_b1, "b1aug": make_b1aug}
+def make_s4d(p, x0):
+    # B4 / B5: B1-aug + S4D corrector, compiled with numba (s4d_prune.py). model:= s4d.pt or a pruned s4d_N<n>.pt
+    from .s4d_prune import LiveB4, load_fast, warmup
+    warmup()  # compile before the first step (cached after the first launch)
+    fast, _ = load_fast(p["model"], x0=(*x0, 0.0))
+    return LiveB4(fast)
+
+def make_gru(p, x0):
+    # B3: B1-aug + GRU corrector (gru.py). gru_model:= the gru.pt saved by ros2 run ml_ekf gru
+    import torch
+    from .gru_live import LiveGRU
+    torch.set_num_threads(1)
+    return LiveGRU(p["gru_model"], x0=(*x0, 0.0))
+
+KINDS = {"b1": make_b1, "b1aug": make_b1aug, "s4d": make_s4d, "gru": make_gru}
 
 class Estimator(Node):
     def __init__(self):
         super().__init__("estimator")
         d = ServoArmModel()
-        defaults = {"name": "b1", "kind": "b1", "joint": "servo_joint", "dt": 0.01, "n_sub": 10, "lag": 0.03, "q_omega": 5.0, "q_omega_aug": 100.0, "q_d": 1e6, "sigma": 0.01, "J": d.J, "b": d.b, "mgl": d.mgl, "kp": d.kp, "kd": d.kd}
+        defaults = {"name": "b1", "kind": "b1", "joint": "servo_joint", "dt": 0.01, "n_sub": 10, "lag": 0.03, "q_omega": 5.0, "q_omega_aug": 100.0, "q_d": 1e6, "sigma": 0.01, "model": "~/ml_ekf_runs/s4d_prune/s4d_N4.pt", "gru_model": "~/ml_ekf_runs/gru_dyn/gru.pt", "J": d.J, "b": d.b, "mgl": d.mgl, "kp": d.kp, "kd": d.kd}
         self.p = {k: self.declare_parameter(k, v).value for k, v in defaults.items()}
         if self.p["kind"] not in KINDS:
             raise ValueError(f"unknown kind {self.p['kind']!r}; known: {sorted(KINDS)}")
+        if self.p["kind"] == "s4d":
+            from .s4d_prune import warmup
+            warmup()  # numba compile now, not at the first measurement
         self.dt, self.n_sub, self.lag = self.p["dt"], int(self.p["n_sub"]), self.p["lag"]
         self.filter = None # created at the first measurement
         self.k = 0 # last processed step
@@ -75,6 +92,8 @@ class Estimator(Node):
             z = self.zs.pop(self.k, None)
             if z is not None:
                 self.filter.update(z)
+            elif hasattr(self.filter, "finish"):
+                self.filter.finish()  # s4d kind: run the step now (no reading this step)
             self.publish(self.k)
         while len(self.tg) > 2 and self.tg[1] < now - 2.0: # keep 2 s of command history
             self.tg.pop(0)
