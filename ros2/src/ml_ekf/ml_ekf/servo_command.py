@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 # mode:=steps --> random steps every `hold` s, uniform in [r_lo, r_hi]
 # mode:=sine --> r_mid + amp sin(2 pi freq t)
 # mode:=chirp --> sine whose frequency sweeps f0 -> f1 over `sweep` s, then repeats

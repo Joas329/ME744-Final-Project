@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 # Monitor: compares every live estimator with the Gazebo truth and publishes its error, for PlotJuggler.
 # ros2 run ml_ekf monitor --ros-args -p use_sim_time:=true
 #

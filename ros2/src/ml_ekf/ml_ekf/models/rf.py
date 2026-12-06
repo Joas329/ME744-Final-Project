@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Martin (marflux4) <90936312+marflux4@users.noreply.github.com>
+
 import json
 import time
 import joblib

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 # Recorder: logs one run to a single .npz on a fixed sim-time grid, ready for an offline EKF.
 # ros2 run ml_ekf recorder --ros-args -p use_sim_time:=true -p out:=runs/sine_01.npz -p duration:=30.0
 #   -p estimators:=b1,gru   also logs /estimators/<name>/state of each live estimator:

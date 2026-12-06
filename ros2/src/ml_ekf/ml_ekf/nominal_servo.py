@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 # Ideal servo: the ideal PD servo the EKF assumes (tau = kp (r - theta) - kd omega, nothing else).
 # ros2 run ml_ekf nominal_servo --ros-args -p use_sim_time:=true -p kp:=1.2 -p kd:=0.05
 # Sub: /servo/target (std_msgs/Float64, rad), /joint_states    Pub: /servo/torque (std_msgs/Float64, N m)

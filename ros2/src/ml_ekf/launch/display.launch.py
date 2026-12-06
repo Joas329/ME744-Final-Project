@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 # ros2 launch ml_ekf display.launch.py # RViz + joint slider (no physics)
 # ros2 launch ml_ekf display.launch.py gazebo:=true # Gazebo + RViz; Gazebo publishes the joint state
 

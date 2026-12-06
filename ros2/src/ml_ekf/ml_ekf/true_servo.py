@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 # True servo: the hobby servo's hidden electronics, model and ROS node in one file.
 # ros2 run ml_ekf true_servo --ros-args -p use_sim_time:=true -p deadband:=0.01
 

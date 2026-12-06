@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 # Angle sensor: a noisy, low-rate copy of the true joint angle (what the EKF is allowed to see).
 # ros2 run ml_ekf angle_sensor --ros-args -p use_sim_time:=true -p sigma:=0.01 -p p_drop:=0.05
 

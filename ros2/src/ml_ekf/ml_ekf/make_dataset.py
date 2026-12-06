@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 # Dataset: record many seeded Gazebo runs, one .npz each, split into train / val / test / ood.
 # ros2 run ml_ekf make_dataset --out ~/ml_ekf_runs/dataset # all splits
 # ros2 run ml_ekf make_dataset --out ~/ml_ekf_runs/dataset --splits val --dry-run # print the commands only
