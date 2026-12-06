@@ -37,6 +37,7 @@ setup(
             's4d_prune = ml_ekf.s4d_prune:main',
             'adaptive_q = ml_ekf.adaptive_q:main',
             'rf = ml_ekf.rf:main',
+            'monitor = ml_ekf.monitor:main',
         ],
     },
 )
