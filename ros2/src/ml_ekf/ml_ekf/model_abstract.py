@@ -266,6 +266,48 @@ def score(x, P, d: dict, skip: float) -> dict[str, float]:
             "cov95_theta": float(np.mean(np.abs(e[:, 0]) <= Z95 * sd[:, 0])),
             "cov95_omega": float(np.mean(np.abs(e[:, 1]) <= Z95 * sd[:, 1])), "nees": float(nees.mean())}
 
+def score_filters(splits: dict, filters, skip: float) -> dict:
+    """Score every filter on the test and OOD splits, print the table and the change vs B1-aug.
+    Shared by run_pipeline (B3 / B4) and any model with its own loop (adaptive_q.py), so all tables match.
+
+    splits --> load_splits() output
+    filters --> list of (name, function d -> (x, P)); must include "B1-aug"
+    skip --> seconds left out of the scores at the start
+    returns {split: {name: {"mean": {...}, "runs": {run name: {...}}}}}
+    """
+    results = {}
+
+    hdr = f"{'split':6s} {'filter':7s} {'theta [deg]':>11s} {'omega [rad/s]':>13s} {'cov95 th':>9s} {'cov95 om':>9s} {'NEES':>6s}"
+    print("\n" + hdr)
+
+    for s in ("test", "ood"):
+        for filter_name, fn in filters:
+            ss = []
+            for d in splits[s]:
+                ss.append(score(*fn(d), d, skip))
+
+            m = {}
+            for k in ss[0]:
+                values = []
+                for x in ss:
+                    values.append(x[k])
+                m[k] = float(np.mean(values))
+
+            results.setdefault(s, {})[filter_name] = {"mean": m, "runs": {d["name"]: x for d, x in zip(splits[s], ss)}}
+
+            print(f"{s:6s} {filter_name:7s} {m['rmse_theta_deg']:11.3f} {m['rmse_omega']:13.3f} {m['cov95_theta']:9.2f} "
+                  f"{m['cov95_omega']:9.2f} {m['nees']:6.2f}", flush=True)
+
+        b = results[s]["B1-aug"]["mean"]
+
+        for filter_name, _ in filters:
+            if filter_name in ("B1", "B1-aug"):
+                continue
+            g = results[s][filter_name]["mean"]
+            print(f"{s:6s} {filter_name} vs B1-aug  {100 * (g['rmse_theta_deg'] / b['rmse_theta_deg'] - 1):+5.0f}% angle "
+                  f"{100 * (g['rmse_omega'] / b['rmse_omega'] - 1):+5.0f}% speed")
+    return results
+
 # ****************************************** #
 # **************** Pipeline **************** #
 # ****************************************** #
@@ -439,37 +481,7 @@ def run_pipeline(a, tag: str, name: str, build_net, make_optimizer, checkpoint_f
     filters.append((name, lambda d: run_b3(d, net, norm, q_new, R)))
 
     # Score the filters on the test and OOD splits
-    results = {}
-
-    hdr = f"{'split':6s} {'filter':7s} {'theta [deg]':>11s} {'omega [rad/s]':>13s} {'cov95 th':>9s} {'cov95 om':>9s} {'NEES':>6s}"
-    print("\n" + hdr)
-
-    for s in ("test", "ood"):
-        for filter_name, fn in filters:
-            ss = []
-            for d in splits[s]:
-                ss.append(score(*fn(d), d, a.skip))
-
-            m = {}
-            for k in ss[0]:
-                values = []
-                for x in ss:
-                    values.append(x[k])
-                m[k] = float(np.mean(values))
-
-            results.setdefault(s, {})[filter_name] = {"mean": m, "runs": {d["name"]: x for d, x in zip(splits[s], ss)}}
-
-            print(f"{s:6s} {filter_name:7s} {m['rmse_theta_deg']:11.3f} {m['rmse_omega']:13.3f} {m['cov95_theta']:9.2f} "
-                  f"{m['cov95_omega']:9.2f} {m['nees']:6.2f}", flush=True)
-
-        b = results[s]["B1-aug"]["mean"]
-
-        for filter_name, _ in filters:
-            if filter_name in ("B1", "B1-aug"):
-                continue
-            g = results[s][filter_name]["mean"]
-            print(f"{s:6s} {filter_name} vs B1-aug  {100 * (g['rmse_theta_deg'] / b['rmse_theta_deg'] - 1):+5.0f}% angle "
-                  f"{100 * (g['rmse_omega'] / b['rmse_omega'] - 1):+5.0f}% speed")
+    results = score_filters(splits, filters, a.skip)
 
     ckpt = {"state_dict": net.state_dict(), "features": FEATURES, "mu": mu, "sd": sd, "y_scale": y_scale, "q_b1aug": q_aug, q_key: q_new, "sigma": a.sigma, "dt": dt}
     ckpt.update(extra_ckpt)
