@@ -35,6 +35,7 @@ setup(
             'gru = ml_ekf.gru:main',
             's4d = ml_ekf.s4d:main',
             's4d_prune = ml_ekf.s4d_prune:main',
+            'adaptive_q = ml_ekf.adaptive_q:main',
         ],
     },
 )
