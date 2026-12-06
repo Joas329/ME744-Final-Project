@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>servo + ArUco camera rig in Gazebo Fortress</description>
   <maintainer email="joaquinphilco@hotmail.com">joas329</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>

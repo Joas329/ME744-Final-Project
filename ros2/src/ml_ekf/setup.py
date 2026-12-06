@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 Joaquin Philco <joaquinphilco@hotmail.com>
+
 from glob import glob
 from setuptools import find_packages, setup
 
@@ -21,7 +24,7 @@ setup(
     maintainer='Joaquin Philco',
     maintainer_email='joaquinphilco@hotmail.com',
     description='servo + ArUco camera rig in Gazebo Fortress',
-    license='TODO: License declaration',
+    license='Apache-2.0',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
