@@ -6,7 +6,7 @@ import joblib
 import numpy as np
 import sklearn
 
-from .ekf import EKF
+from ..ekf import EKF
 from .model_abstract import B3Model, feature_row
 
 

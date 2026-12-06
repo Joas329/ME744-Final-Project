@@ -6,7 +6,7 @@ import numpy as np
 
 from torch import nn
 from pathlib import Path
-from .ekf import EKF, AugServoArmModel, ServoArmModel, run_ekf
+from ..ekf import EKF, AugServoArmModel, ServoArmModel, run_ekf
 
 # Everything B3 (GRU) and B4 (S4D) share: data, features, labels, training loop, the corrected filter, the scores and
 # the whole train -> retune -> score -> save pipeline. gru.py and s4d.py only add their network and call run_pipeline().

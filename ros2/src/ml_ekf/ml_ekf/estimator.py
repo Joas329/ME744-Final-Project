@@ -20,7 +20,7 @@ def make_b1aug(p, x0):
 
 def make_s4d(p, x0):
     # B4 / B5: B1-aug + S4D corrector, compiled with numba (s4d_prune.py). model:= s4d.pt or a pruned s4d_N<n>.pt
-    from .s4d_prune import LiveB4, load_fast, warmup
+    from .models.s4d_prune import LiveB4, load_fast, warmup
     warmup()  # compile before the first step (cached after the first launch)
     fast, _ = load_fast(p["model"], x0=(*x0, 0.0))
     return LiveB4(fast)
@@ -28,18 +28,18 @@ def make_s4d(p, x0):
 def make_gru(p, x0):
     # B3: B1-aug + GRU corrector (gru.py). gru_model:= the gru.pt saved by ros2 run ml_ekf gru
     import torch
-    from .gru_live import LiveGRU
+    from .models.gru_live import LiveGRU
     torch.set_num_threads(1)
     return LiveGRU(p["gru_model"], x0=(*x0, 0.0))
 
 def make_adaptive_q(p, x0):
     # Adaptive-Q: B1-aug with a learned q_d (adaptive_q.py). adaptive_q_model:= the adaptive_q.pt saved by ros2 run ml_ekf adaptive_q
-    from .adaptive_q import load_adaptive_q
+    from .models.adaptive_q import load_adaptive_q
     return load_adaptive_q(p["adaptive_q_model"], x0=(*x0, 0.0))
 
 def make_rf(p, x0):
     # RF-EKF: B1-aug + random forest corrector (rf_live.py). rf_model:= the rf_ekf.joblib saved by ros2 run ml_ekf rf
-    from .rf_live import LiveRF
+    from .models.rf_live import LiveRF
     return LiveRF(p["rf_model"], x0=(*x0, 0.0))
 
 KINDS = {"b1": make_b1, "b1aug": make_b1aug, "s4d": make_s4d, "gru": make_gru, "adaptive_q": make_adaptive_q, "rf": make_rf}
@@ -53,7 +53,7 @@ class Estimator(Node):
         if self.p["kind"] not in KINDS:
             raise ValueError(f"unknown kind {self.p['kind']!r}; known: {sorted(KINDS)}")
         if self.p["kind"] == "s4d":
-            from .s4d_prune import warmup
+            from .models.s4d_prune import warmup
             warmup()  # numba compile now, not at the first measurement
         self.dt, self.n_sub, self.lag = self.p["dt"], int(self.p["n_sub"]), self.p["lag"]
         self.filter = None # created at the first measurement

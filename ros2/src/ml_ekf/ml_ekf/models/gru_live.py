@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 
-from .ekf import EKF
+from ..ekf import EKF
 from pathlib import Path
 from .gru import GRUCorrector
 from .model_abstract import B3Model, feature_row

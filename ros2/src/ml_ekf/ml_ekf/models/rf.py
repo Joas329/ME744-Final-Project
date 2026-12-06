@@ -6,7 +6,7 @@ import numpy as np
 
 from pathlib import Path
 from sklearn.ensemble import RandomForestRegressor
-from .ekf import ServoArmModel
+from ..ekf import ServoArmModel
 from .model_abstract import FEATURES, load_splits, label, features_from_b1aug, run_b1, run_b1aug, score, score_filters, common_args
 from .rf_live import LiveRF
 

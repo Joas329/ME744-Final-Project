@@ -6,7 +6,7 @@ import numpy as np
 
 from torch import nn
 from pathlib import Path
-from .ekf import EKF, AugServoArmModel, ServoArmModel
+from ..ekf import EKF, AugServoArmModel, ServoArmModel
 from .model_abstract import FEATURES, load_splits, label, feature_row, features_from_b1aug, run_b1, run_b1aug, score, score_filters, common_args
 
 # Adaptive-Q (Ryan Rahman): B1-aug whose disturbance noise q_d is set every step by a small network.

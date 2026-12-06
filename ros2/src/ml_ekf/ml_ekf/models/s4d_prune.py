@@ -8,7 +8,7 @@ import numpy as np
 
 from torch import nn
 from pathlib import Path
-from .ekf import ServoArmModel
+from ..ekf import ServoArmModel
 from .model_abstract import load_splits, label, features_from_b1aug, run_b3, run_b1aug, score
 from .s4d import S4DCorrector, load_s4d
 
