@@ -142,7 +142,7 @@ def launch_setup(context, *args, **kwargs):
     # ************* #
     # error of every filter vs the Gazebo truth on /estimators/<name>/error (for PlotJuggler), RMSE printed every 5 s
     if estimators:
-        nodes.append(Node(package="ml_ekf", executable="monitor", output="screen", parameters=[{"estimators": ",".join(estimators), **sim_time}]))
+        nodes.append(Node(package="ml_ekf", executable="monitor", output="screen", parameters=[sim_time]))
 
     # ******************* #
     # ** Data Recorder ** #

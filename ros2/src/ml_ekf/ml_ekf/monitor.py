@@ -1,7 +1,22 @@
-import math
-import rclpy
-import bisect
+# Monitor: compares every live estimator with the Gazebo truth and publishes its error, for PlotJuggler.
+# ros2 run ml_ekf monitor --ros-args -p use_sim_time:=true
+#
+# Sub: /joint_states                  truth from Gazebo (angle, speed)
+#      /estimators/<name>/state       each estimator (stamped t_k)
+# Pub: /estimators/<name>/error       sensor_msgs/JointState, one number per name, stamped t_k:
+#        angle_deg              estimate - truth [deg]        (signed, every 10 ms step)
+#        speed                  estimate - truth [rad/s]
+#        angle_deg_smooth       running RMS of the angle error over the last few seconds [deg]
+#        speed_smooth           running RMS of the speed error [rad/s]
+#        angle_deg_since_start  RMS since start [deg]   (= the "since start" number printed below)
+#        speed_since_start      RMS since start [rad/s]
+# Every `period` s it prints, per filter, the angle / speed RMSE since start.
+# PlotJuggler: /estimators/<name>/error/angle_deg_since_start/position for every filter on one plot.
 
+import bisect
+import math
+
+import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 
@@ -57,9 +72,9 @@ class Monitor(Node):
         self.get_logger().info("monitor: every estimator on /estimators/<name>/state vs /joint_states")
 
     def on_truth(self, m: JointState) -> None:
-        if self.joint not in m.name:
+        if "servo_joint" not in m.name:
             return
-        i = m.name.index(self.joint)
+        i = m.name.index("servo_joint")
         t = stamp(m)
 
         if self.t_true and t < self.t_true[-1] - 1.0: # sim restarted: start over
