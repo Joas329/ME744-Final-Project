@@ -133,7 +133,7 @@ def launch_setup(context, *args, **kwargs):
     # **************** #
     # ** Estimators ** #
     # **************** #
-    # one live filter per name, each on /estimators/<name>/state; the name is also the kind (b1, b1aug, gru, s4d, adaptive_q)
+    # one live filter per name, each on /estimators/<name>/state; the name is also the kind (b1, b1aug, gru, s4d, adaptive_q, rf)
     for n in estimators:
         nodes.append(Node(package="ml_ekf", executable="estimator", name=f"estimator_{n}", output="screen", parameters=[{"name": n, "kind": n, "q_omega": 562.0, "q_omega_aug": 10.0, "q_d": 3.16e5, **sim_time}]))  # tuned B1 / B1-aug values (eval_ekf); gru and s4d take theirs from the model file
 

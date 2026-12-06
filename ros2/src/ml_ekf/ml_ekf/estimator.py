@@ -37,13 +37,18 @@ def make_adaptive_q(p, x0):
     from .adaptive_q import load_adaptive_q
     return load_adaptive_q(p["adaptive_q_model"], x0=(*x0, 0.0))
 
-KINDS = {"b1": make_b1, "b1aug": make_b1aug, "s4d": make_s4d, "gru": make_gru, "adaptive_q": make_adaptive_q}
+def make_rf(p, x0):
+    # RF-EKF: B1-aug + random forest corrector (rf_live.py). rf_model:= the rf_ekf.joblib saved by ros2 run ml_ekf rf
+    from .rf_live import LiveRF
+    return LiveRF(p["rf_model"], x0=(*x0, 0.0))
+
+KINDS = {"b1": make_b1, "b1aug": make_b1aug, "s4d": make_s4d, "gru": make_gru, "adaptive_q": make_adaptive_q, "rf": make_rf}
 
 class Estimator(Node):
     def __init__(self):
         super().__init__("estimator")
         d = ServoArmModel()
-        defaults = {"name": "b1", "kind": "b1", "joint": "servo_joint", "dt": 0.01, "n_sub": 10, "lag": 0.03, "q_omega": 5.0, "q_omega_aug": 100.0, "q_d": 1e6, "sigma": 0.01, "model": "~/ml_ekf_runs/s4d_prune/s4d_N4.pt", "gru_model": "~/ml_ekf_runs/gru_dyn/gru.pt", "adaptive_q_model": "~/ml_ekf_runs/adaptive_q/adaptive_q.pt", "J": d.J, "b": d.b, "mgl": d.mgl, "kp": d.kp, "kd": d.kd}
+        defaults = {"name": "b1", "kind": "b1", "joint": "servo_joint", "dt": 0.01, "n_sub": 10, "lag": 0.03, "q_omega": 5.0, "q_omega_aug": 100.0, "q_d": 1e6, "sigma": 0.01, "model": "~/ml_ekf_runs/s4d_prune/s4d_N4.pt", "gru_model": "~/ml_ekf_runs/gru_dyn/gru.pt", "adaptive_q_model": "~/ml_ekf_runs/adaptive_q/adaptive_q.pt", "rf_model": "~/ml_ekf_runs/rf/rf_ekf.joblib", "J": d.J, "b": d.b, "mgl": d.mgl, "kp": d.kp, "kd": d.kd}
         self.p = {k: self.declare_parameter(k, v).value for k, v in defaults.items()}
         if self.p["kind"] not in KINDS:
             raise ValueError(f"unknown kind {self.p['kind']!r}; known: {sorted(KINDS)}")
