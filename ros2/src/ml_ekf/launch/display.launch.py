@@ -137,6 +137,13 @@ def launch_setup(context, *args, **kwargs):
     for n in estimators:
         nodes.append(Node(package="ml_ekf", executable="estimator", name=f"estimator_{n}", output="screen", parameters=[{"name": n, "kind": n, "q_omega": 562.0, "q_omega_aug": 10.0, "q_d": 3.16e5, **sim_time}]))  # tuned B1 / B1-aug values (eval_ekf); gru and s4d take theirs from the model file
 
+    # ************* #
+    # ** Monitor ** #
+    # ************* #
+    # error of every filter vs the Gazebo truth on /estimators/<name>/error (for PlotJuggler), RMSE printed every 5 s
+    if estimators:
+        nodes.append(Node(package="ml_ekf", executable="monitor", output="screen", parameters=[{"estimators": ",".join(estimators), **sim_time}]))
+
     # ******************* #
     # ** Data Recorder ** #
     # ******************* #
