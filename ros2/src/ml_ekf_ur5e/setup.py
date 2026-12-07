@@ -26,6 +26,8 @@ setup(
             'ur5e_sim = ml_ekf_ur5e.sim_node:main',
             'ur5e_estimator = ml_ekf_ur5e.estimator_node:main',
             'ur5e_monitor = ml_ekf_ur5e.monitor_node:main',
+            'recorder = ml_ekf_ur5e.recorder_node:main',
+            'make_dataset = ml_ekf_ur5e.make_dataset:main',
         ],
     },
 )

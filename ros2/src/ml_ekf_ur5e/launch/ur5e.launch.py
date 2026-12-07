@@ -1,6 +1,8 @@
 # ros2 launch ml_ekf_ur5e ur5e.launch.py # MuJoCo UR5e + B1 and B1-aug live + RViz
 # ros2 launch ml_ekf_ur5e ur5e.launch.py estimators:=b1aug # only B1-aug
 # ros2 launch ml_ekf_ur5e ur5e.launch.py estimators:=none # only the sim
+# ros2 launch ml_ekf_ur5e ur5e.launch.py rviz:=false # no window, the monitor prints the errors
+# ros2 launch ml_ekf_ur5e ur5e.launch.py rviz:=false estimators:=none record:=~/run.npz duration:=30 rtf:=4 # one dataset run
 # ros2 launch ml_ekf_ur5e ur5e.launch.py mode:=chirp seed:=1 rtf:=0.5 # chirp commands, half speed
 # ros2 launch ml_ekf_ur5e ur5e.launch.py servo:=nominal # sanity check: ideal PD servos, no friction / payload
 #
@@ -15,7 +17,9 @@ from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
 from launch_ros.actions import Node
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction, SetEnvironmentVariable
+from launch.actions import DeclareLaunchArgument, EmitEvent, OpaqueFunction, RegisterEventHandler, SetEnvironmentVariable
+from launch.event_handlers import OnProcessExit
+from launch.events import Shutdown
 from launch.substitutions import LaunchConfiguration
 
 share = Path(get_package_share_directory("ml_ekf_ur5e"))
@@ -55,6 +59,8 @@ def launch_setup(context, *args, **kwargs):
     servo = LaunchConfiguration("servo").perform(context)
     rtf = float(LaunchConfiguration("rtf").perform(context))
     duration = float(LaunchConfiguration("duration").perform(context))
+    record = LaunchConfiguration("record").perform(context)
+    rviz_on = LaunchConfiguration("rviz").perform(context) == "true"
     command_params = LaunchConfiguration("command_params").perform(context)
     servo_params = LaunchConfiguration("servo_params").perform(context)
     estimators = [n.strip() for n in LaunchConfiguration("estimators").perform(context).split(",") if n.strip() and n.strip() != "none"]
@@ -75,11 +81,12 @@ def launch_setup(context, *args, **kwargs):
     # ** Sim ** #
     # ********* #
     # MuJoCo UR5e + 6 true servos + angle sensor + commands. It MAKES /clock, so it runs on the wall clock itself.
+    # when recording, it runs 2 s past the recorder's end so it never stops first
     sim = Node(
         package="ml_ekf_ur5e",
         executable="ur5e_sim",
         parameters=[{"mode": mode, "seed": seed, "servo": servo, "rtf": rtf,
-                     "duration": duration,
+                     "duration": duration + (2.0 if record and duration else 0.0),
                      "command_params": command_params, "servo_params": servo_params, "use_sim_time": False}],
         output="screen",
     )
@@ -101,6 +108,20 @@ def launch_setup(context, *args, **kwargs):
     if estimators:
         nodes.append(Node(package="ml_ekf_ur5e", executable="ur5e_monitor", output="screen",
                           parameters=[{"estimators": ",".join(estimators), **sim_time}]))
+
+    # ******************* #
+    # ** Data Recorder ** #
+    # ******************* #
+    if record:
+        recorder = Node(package="ml_ekf_ur5e", executable="recorder", output="screen",
+                        parameters=[{"out": record, "duration": duration or 30.0, "estimators": ",".join(estimators),
+                                     "meta": f"mode={mode},seed={seed},{command_params},{servo_params}", **sim_time}])
+        nodes.append(recorder)
+        # when the recorder has saved its run, shut the whole launch down
+        nodes.append(RegisterEventHandler(OnProcessExit(target_action=recorder, on_exit=[EmitEvent(event=Shutdown(reason="recording finished"))])))
+
+    if not rviz_on:
+        return nodes
 
     # ********** #
     # ** RViz ** #
@@ -145,6 +166,8 @@ def generate_launch_description():
         DeclareLaunchArgument("rtf", default_value="1.0", description="real-time factor of the sim"),
         DeclareLaunchArgument("duration", default_value="0.0", description="sim seconds, then the sim stops (0 = run forever)"),
         DeclareLaunchArgument("estimators", default_value="b1,b1aug", description="live filters, comma-separated (b1, b1aug), or none"),
+        DeclareLaunchArgument("rviz", default_value="true", description="false: no RViz (batch recording)"),
+        DeclareLaunchArgument("record", default_value="", description="path of the .npz to log to ('' = no recording); the launch ends when it is saved"),
         DeclareLaunchArgument("command_params", default_value="", description="command overrides, e.g. hold=0.8 or amp=0.5,freq=0.4"),
         DeclareLaunchArgument("servo_params", default_value="", description="true servo overrides, e.g. delay=0.02,tau_stall_scale=0.75"),
 
