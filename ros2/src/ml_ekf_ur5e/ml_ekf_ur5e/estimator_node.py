@@ -7,7 +7,8 @@ once the sim clock has passed t_k + lag; the estimate is stamped t_k.
     ros2 run ml_ekf_ur5e ur5e_estimator --ros-args -p use_sim_time:=true -p name:=b1aug -p kind:=b1aug
     kinds: b1, b1aug, gru (B3: B1-aug + the GRU from gru_dyn; model default ~/ml_ekf_runs/ur5e_gru/gru.pt),
            s4d (B4: B1-aug + the S4D from gru_dyn --net s4d; model default ~/ml_ekf_runs/ur5e_s4d/s4d.pt),
-           adaptive_q (B1-aug + learned q_d per joint; model default ~/ml_ekf_runs/ur5e_adaptive_q/adaptive_q.pt)
+           adaptive_q (B1-aug + learned q_d per joint; model default ~/ml_ekf_runs/ur5e_adaptive_q/adaptive_q.pt),
+           rf (B1-aug + random forest; model default ~/ml_ekf_runs/ur5e_rf/rf.joblib)
 Sub: /clock, /ur5e/target, /ur5e/angle_meas
 Pub: /estimators/<name>/joint_states  (sensor_msgs/JointState: position = theta, velocity = omega,
                                        effort = d (b1aug only); header.stamp = t_k). Feed it to a
@@ -59,7 +60,13 @@ def make_adaptive_q(cfg, p, z0):
     return load_adaptive_q(p["model"] or "~/ml_ekf_runs/ur5e_adaptive_q/adaptive_q.pt", cfg, z0, dt=p["dt"])
 
 
-KINDS = {"b1": make_b1, "b1aug": make_b1aug, "gru": make_gru, "s4d": make_s4d, "adaptive_q": make_adaptive_q}
+def make_rf(cfg, p, z0):
+    """RF-EKF: B1-aug + the random forest from rf.py. q and the noise bins come from the model file."""
+    from .rf import load_rf
+    return load_rf(p["model"] or "~/ml_ekf_runs/ur5e_rf/rf.joblib", cfg, z0, dt=p["dt"])
+
+
+KINDS = {"b1": make_b1, "b1aug": make_b1aug, "gru": make_gru, "s4d": make_s4d, "adaptive_q": make_adaptive_q, "rf": make_rf}
 
 
 class Estimator(Node):
@@ -94,7 +101,7 @@ class Estimator(Node):
         self.create_subscription(Clock, "/clock", self.on_clock, 100)
         self.create_timer(5.0, self.report)
         self.get_logger().info(f"estimator {name} ({self.p['kind']}): " + (
-            f"model {self.p['model']}" if self.p["kind"] in ("gru", "s4d", "adaptive_q") else
+            f"model {self.p['model']}" if self.p["kind"] in ("gru", "s4d", "adaptive_q", "rf") else
             f"q_omega {self.p['q_omega_aug']}, q_d {self.p['q_d']}" if self.p["kind"] == "b1aug" else f"q_omega {self.p['q_omega']}"))
 
     def ordered(self, m: JointState) -> np.ndarray:
