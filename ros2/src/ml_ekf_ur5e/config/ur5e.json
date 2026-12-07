@@ -1,0 +1,246 @@
+{
+  "_comment": "UR5e (Universal Robots) from MuJoCo Menagerie (google-deepmind/mujoco_menagerie, universal_robots_ur5e, BSD-3-Clause, commit 526cc49). 6 revolute joints. Geometry, masses, inertias and the 0.1 kg m^2 armature come from the Menagerie MJCF. Torque limits (150 / 28 N m) are the Menagerie forceranges, which match the UR5e joint sizes; 3.14 rad/s is the UR5e datasheet joint speed limit. Everything else (gains, friction, delay, lag, payload) is an assumption. Nothing here was measured.",
+  "model": {
+    "mjcf": "$MENAGERIE/universal_robots_ur5e/scene.xml",
+    "_mjcf": "the MuJoCo model, used both as the TRUE plant and (read once at q = 0) for the nominal chain. Set MENAGERIE to a clone of github.com/google-deepmind/mujoco_menagerie",
+    "joints": [
+      "shoulder_pan_joint",
+      "shoulder_lift_joint",
+      "elbow_joint",
+      "wrist_1_joint",
+      "wrist_2_joint",
+      "wrist_3_joint"
+    ],
+    "actuators": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow",
+      "wrist_1",
+      "wrist_2",
+      "wrist_3"
+    ],
+    "home": [
+      -1.5708,
+      -1.5708,
+      1.5708,
+      -1.5708,
+      -1.5708,
+      0.0
+    ]
+  },
+  "nominal": {
+    "_comment": "what the EKF assumes: ideal PD per joint, no friction, no payload, MJCF armature. kd chosen for damping ratio ~0.8 at mid-range inertia (Menagerie's own kd 400/100 is heavily overdamped and makes the ODE stiff).",
+    "kp": [
+      2000,
+      2000,
+      2000,
+      500,
+      500,
+      500
+    ],
+    "kd": [
+      80,
+      80,
+      80,
+      11,
+      11,
+      11
+    ],
+    "b": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "armature": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ]
+  },
+  "true_servo": {
+    "_comment": "hidden from the filters. Same law as true_servo.py: delay, deadband, PD, torque-speed clip, first-order lag.",
+    "kp": [
+      2000,
+      2000,
+      2000,
+      500,
+      500,
+      500
+    ],
+    "kd": [
+      80,
+      80,
+      80,
+      11,
+      11,
+      11
+    ],
+    "deadband": [
+      0.0005,
+      0.0005,
+      0.0005,
+      0.0005,
+      0.0005,
+      0.0005
+    ],
+    "tau_stall": [
+      150,
+      150,
+      150,
+      28,
+      28,
+      28
+    ],
+    "omega_noload": [
+      3.3,
+      3.3,
+      3.3,
+      3.3,
+      3.3,
+      3.3
+    ],
+    "act_tau": [
+      0.004,
+      0.004,
+      0.004,
+      0.004,
+      0.004,
+      0.004
+    ],
+    "delay": [
+      0.008,
+      0.008,
+      0.008,
+      0.008,
+      0.008,
+      0.008
+    ],
+    "_ood": "servo_params (k=v,...) override delay, deadband (all joints, absolute) and tau_stall_scale (x the torque limits); used for the OOD split"
+  },
+  "true_joint": {
+    "_comment": "added to the MuJoCo joints in the true plant only (guesses for harmonic-drive joints)",
+    "frictionloss": [
+      3.0,
+      3.0,
+      3.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "damping": [
+      2.0,
+      2.0,
+      2.0,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "payload": {
+      "body": "wrist_3_link",
+      "mass": 1.0,
+      "pos": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "_": "an unmodelled 1 kg gripper/tool, 15 cm out from the wrist-3 frame along the flange"
+    }
+  },
+  "sensor": {
+    "rate": 20.0,
+    "sigma": 0.01,
+    "p_drop": 0.05,
+    "_": "same as the 1-DOF, 3-joint and SO-101 rigs, one per joint"
+  },
+  "command": {
+    "rate": 50.0,
+    "phase": 0.007,
+    "span": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "_span": "targets in home +- span (rad); r_lo / r_hi are filled in from home and span",
+    "hold": [
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+    ],
+    "stagger": [
+      0.0,
+      0.17,
+      0.33,
+      0.5,
+      0.67,
+      0.83
+    ],
+    "chirp": {
+      "f0": 0.1,
+      "f1": 1.0,
+      "sweep": 20.0,
+      "amp": [
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "freq_scale": [
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5
+      ]
+    },
+    "sine": {
+      "amp": [
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "freq": 0.4,
+      "freq_scale": [
+        1.0,
+        1.1,
+        1.2,
+        1.3,
+        1.4,
+        1.5
+      ]
+    },
+    "_overrides": "the sim's command_params (k=v,...) override hold (steps), amp/freq (sine), amp/f0/f1/sweep (chirp), one value for all joints"
+  },
+  "sim": {
+    "dt_phys": 0.001,
+    "dt": 0.01,
+    "n_sub": 10,
+    "duration_tune": 15.0,
+    "duration_test": 30.0,
+    "skip": 1.0,
+    "contacts": false,
+    "_contacts": "off: the arm can otherwise hit the floor or itself, which no filter here models"
+  },
+  "filter": {
+    "P0_theta": 0.1,
+    "P0_omega": 1.0,
+    "P0_d": 50.0
+  }
+}
