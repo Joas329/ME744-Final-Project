@@ -18,12 +18,14 @@ setup(
     zip_safe=True,
     maintainer='Joaquin Philco',
     maintainer_email='joaquinphilco@hotmail.com',
-    description='6-DOF UR5e rig: MuJoCo sim with true servos, RViz',
+    description='6-DOF UR5e rig: MuJoCo truth, live B1 / B1-aug estimators, RViz',
     license='TODO',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
             'ur5e_sim = ml_ekf_ur5e.sim_node:main',
+            'ur5e_estimator = ml_ekf_ur5e.estimator_node:main',
+            'ur5e_monitor = ml_ekf_ur5e.monitor_node:main',
         ],
     },
 )
