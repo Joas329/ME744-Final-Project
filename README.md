@@ -1,10 +1,28 @@
-# ML assisted EKF
+## ML assisted EKF
 
-The core idea is to see if we can improve the estimation step of an EKF by attaching an ANN to the physics based model that we decide.
+ME744 final project (UWaterloo, Fall 2026). We test whether a learned correction attached to the physics
+model of an EKF (GRU, S4D, Adaptive-Q, random forest) improves joint state estimation when the model is
+wrong, and run every filter live next to the simulation in ROS 2 Humble.
 
+# Layout
 
-## Experiment
+`ros2/src/ml_ekf`
+One servo joint in Gazebo Fortress. See its [README](ros2/src/ml_ekf/README.md).
 
-1 single joint simulated in Gazebo using ROS2 Humble. We can calcualte is extact position, velocity and acceleration.
+`ros2/src/ml_ekf_ur5e`
+A 6-joint UR5e in MuJoCo with the same filters. See its [README](ros2/src/ml_ekf_ur5e/README.md).
 
+`dataset`
+The recorded runs (train, val, test, ood) for both packages.
 
+# Building
+
+```
+cd ros2
+colcon build
+source install/setup.bash
+```
+
+# License
+
+`ml_ekf` is licensed under Apache-2.0, see [LICENSE](ros2/src/ml_ekf/LICENSE).
