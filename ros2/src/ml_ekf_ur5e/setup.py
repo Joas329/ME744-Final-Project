@@ -18,7 +18,7 @@ setup(
     zip_safe=True,
     maintainer='Joaquin Philco',
     maintainer_email='joaquinphilco@hotmail.com',
-    description='6-DOF UR5e rig: MuJoCo truth, live B1 / B1-aug / GRU / S4D estimators, RViz',
+    description='6-DOF UR5e rig: MuJoCo truth, live B1 / B1-aug / GRU / S4D / Adaptive-Q estimators, RViz',
     license='TODO',
     tests_require=['pytest'],
     entry_points={
@@ -29,6 +29,7 @@ setup(
             'recorder = ml_ekf_ur5e.recorder_node:main',
             'make_dataset = ml_ekf_ur5e.make_dataset:main',
             'gru_dyn = ml_ekf_ur5e.gru_dyn:main',
+            'adaptive_q = ml_ekf_ur5e.adaptive_q:main',
         ],
     },
 )

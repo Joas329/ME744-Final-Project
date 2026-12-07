@@ -2,6 +2,7 @@
 # ros2 launch ml_ekf_ur5e ur5e.launch.py estimators:=b1aug # only B1-aug
 # ros2 launch ml_ekf_ur5e ur5e.launch.py estimators:=b1,b1aug,gru # + B3 (needs ~/ml_ekf_runs/ur5e_gru/gru.pt)
 # ros2 launch ml_ekf_ur5e ur5e.launch.py estimators:=b1,b1aug,gru,s4d mode:=chirp # + B4 (needs ~/ml_ekf_runs/ur5e_s4d/s4d.pt)
+# ros2 launch ml_ekf_ur5e ur5e.launch.py estimators:=b1aug,gru,s4d,adaptive_q mode:=chirp # + Adaptive-Q (needs ~/ml_ekf_runs/ur5e_adaptive_q/adaptive_q.pt)
 # ros2 launch ml_ekf_ur5e ur5e.launch.py estimators:=none # only the sim
 # ros2 launch ml_ekf_ur5e ur5e.launch.py rviz:=false # no window, the monitor prints the errors
 # ros2 launch ml_ekf_ur5e ur5e.launch.py rviz:=false estimators:=none record:=~/run.npz duration:=30 rtf:=4 # one dataset run
@@ -97,8 +98,8 @@ def launch_setup(context, *args, **kwargs):
     # **************** #
     # ** Estimators ** #
     # **************** #
-    # one live filter per name, each on /estimators/<name>/joint_states; the name is also the kind (b1, b1aug, gru, s4d)
-    # b1 / b1aug use the offline-tuned q in estimator_node.py; gru / s4d take their q from the model file
+    # one live filter per name, each on /estimators/<name>/joint_states; the name is also the kind (b1, b1aug, gru, s4d, adaptive_q)
+    # b1 / b1aug use the offline-tuned q in estimator_node.py; gru / s4d / adaptive_q take their q from the model file
     for n in estimators:
         nodes.append(Node(package="ml_ekf_ur5e", executable="ur5e_estimator", name=f"estimator_{n}", output="screen",
                           parameters=[{"name": n, "kind": n, **sim_time}]))
@@ -141,7 +142,7 @@ def launch_setup(context, *args, **kwargs):
                           arguments=["--frame-id", "world", "--child-frame-id", root_link]))
 
     # one more arm per filter: the same URDF in the filter's colour (COLORS), frames prefixed "<n>/", moved by its estimate
-    # (rviz/ur5e.rviz has a see-through arm for b1, b1aug, gru and s4d)
+    # (rviz/ur5e.rviz has a see-through arm for b1, b1aug, gru, s4d and adaptive_q)
     for n in estimators:
         nodes.append(Node(package="robot_state_publisher", executable="robot_state_publisher", namespace=n, name="rsp",
                           parameters=[{"robot_description": colored_description(desc, n, COLORS.get(n, GREY)),
@@ -167,7 +168,7 @@ def generate_launch_description():
         DeclareLaunchArgument("servo", default_value="true", description="true | nominal (sanity check: plant = filter model)"),
         DeclareLaunchArgument("rtf", default_value="1.0", description="real-time factor of the sim"),
         DeclareLaunchArgument("duration", default_value="0.0", description="sim seconds, then the sim stops (0 = run forever)"),
-        DeclareLaunchArgument("estimators", default_value="b1,b1aug", description="live filters, comma-separated (b1, b1aug, gru, s4d), or none"),
+        DeclareLaunchArgument("estimators", default_value="b1,b1aug", description="live filters, comma-separated (b1, b1aug, gru, s4d, adaptive_q), or none"),
         DeclareLaunchArgument("rviz", default_value="true", description="false: no RViz (batch recording)"),
         DeclareLaunchArgument("record", default_value="", description="path of the .npz to log to ('' = no recording); the launch ends when it is saved"),
         DeclareLaunchArgument("command_params", default_value="", description="command overrides, e.g. hold=0.8 or amp=0.5,freq=0.4"),
