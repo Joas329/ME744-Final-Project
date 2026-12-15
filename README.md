@@ -26,3 +26,7 @@ source install/setup.bash
 # License
 
 `ml_ekf` is licensed under Apache-2.0, see [LICENSE](ros2/src/ml_ekf/LICENSE).
+
+# Use of AI
+
+Parts of this code were written with the help of Claude (Anthropic), an AI assistant: the EKF and estimator code, the GRU, S4D and pruning scripts, the UR5e simulation and estimator nodes, and the live ROS 2 integration. All code was run, checked and tested by the team on our own machines, and every reported result comes from those runs.

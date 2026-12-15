@@ -87,3 +87,7 @@ Path of an .npz to record to (the launch ends once it is saved), and false to ru
 Overrides such as amp=0.5,freq=0.4 or delay=0.02,tau_stall_scale=0.75.
 
 The servo and plant parameters are in `config/ur5e.json`. They are assumptions, not measurements.
+
+# Use of AI
+
+Parts of this code were written with the help of Claude (Anthropic), an AI assistant: the EKF and estimator code, the GRU, S4D and pruning scripts, the UR5e simulation and estimator nodes, and the live ROS 2 integration. All code was run, checked and tested by the team on our own machines, and every reported result comes from those runs.
